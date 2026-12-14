@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wipe Pro house cleaning</title>
+<meta name="claude:search" content="A website for Wipe Pro, with its navy and silver V logo in a navy header, a home cleaning company: residential and commercial services, a commercial cleaning section for offices and businesses, a quote form where customers tap bedrooms, bathrooms, cleaning type and frequency, then answer access questions (entry, parking, pets, alarm) and enter their contact details. Navy blue and white with a faint oversized logo V in the navy hero. Home or business quote toggle. A small business landing page with call buttons, FAQ and footer.">
+<meta name="description" content="Wipe Pro: professional house cleaning. Routine, deep, move-in/move-out and commercial cleaning for offices and businesses. Get a free quote online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Montserrat:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident local business, bright and tidy
+   IDEA a freshly squeegeed window: one clean swipe through a fogged pane
+   PICTURE faint oversized logo V behind the hero headline
+   COLOUR navy #0a2158 ground, white, pale blue #eef4ff panels, navy ink
+   TYPE Sora 700/800 display + Inter text
+   LAYOUT laptop: title and CTAs left, window scene right; phone: title, scene, buttons, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1428);--ink:light-dark(#0b1b3a,#eef3ff);--mute:light-dark(#4a5878,#a9b6d4);--green:#0a2158;--deep:light-dark(#0b2049,#081733);--lemon:#ffffff;--panel:light-dark(#eef4ff,#13203d);--line:light-dark(#d4e1f7,#21345a);--field:light-dark(#ffffff,#0b1b3a);--err:light-dark(#b3261e,#ff8a80);--brand:light-dark(#0a2158,#ffffff);--brand2:#123a8f;--alt:light-dark(#f6f9ff,#0f1a33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--alt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip input:focus-visible+span,summary:focus-visible{outline:3px solid #6fa3ff;outline-offset:2px}
+.btn.y{background:var(--lemon);color:#0b1b3a}
+.btn.y:hover{background:#e6efff}
+.btn.o{border-color:rgba(255,255,255,.6);color:#fff}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+.btn.g{background:var(--green);color:#fff}
+.btn.g:hover{background:#0b2049}
+.btn.line{border-color:var(--green);color:var(--ink)}
+.kick{color:var(--green);font-weight:600;font-size:15px;margin-bottom:10px}
+:root[data-theme=dark] .kick{color:#8fb8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kick{color:#8fb8ff}}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;padding:0 max(5vw,16px);transition:box-shadow .2s}
+header.scrolled{box-shadow:0 8px 24px rgba(5,15,45,.35)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px Sora,sans-serif;text-decoration:none;color:#fff}
+.logo b{color:var(--lemon)}
+.logo .mark{width:56px;height:38px;flex:none;color:#fff}
+header .logo,header .logo .mark{color:#fff}
+.logo .wm{font:800 21px Montserrat,Sora,sans-serif;letter-spacing:.01em;line-height:1}
+footer .logo .mark{width:68px;height:46px}
+footer .logo{color:#fff}
+footer .logo .wm{font-size:24px}
+nav{display:flex;align-items:center;gap:4px}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:#fff;opacity:.9;padding:8px 12px;border-radius:999px;transition:background .15s,opacity .15s}
+nav a:hover{background:rgba(255,255,255,.1);opacity:1}
+nav .tel{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;margin-left:8px}
+nav .tel svg{flex:none}
+nav .btn{min-height:44px;padding:0 20px;margin-left:6px;font-size:15px;opacity:1}
+nav .btn:hover{background:#e6efff}
+.hd-r{display:none;align-items:center;gap:6px}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#16378a 0%,var(--green) 55%);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(44px,6vw,84px);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,760px);gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,4.6vw,58px);font-weight:800}
+.hero h1 em{font-style:normal;color:#cfd4dd}
+.hero p.lead{font-size:18px;margin:20px 0 28px;max-width:34em;color:#dde9ff}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 24px;color:#dde9ff;font-size:15px}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks svg{flex:none}
+.wmark{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(68vw,900px);height:auto;color:#fff;opacity:.07;pointer-events:none}
+.qq{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,30px);box-shadow:0 30px 60px rgba(3,10,35,.45)}
+.qq h2{font-size:22px}
+.qq .sub{color:var(--mute);font-size:14px;margin:4px 0 18px}
+.qq-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.qq-svc label{position:relative;margin:0}
+.qq-svc input{position:absolute;opacity:0;width:1px;height:1px}
+.qq-svc span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);font-weight:600;font-size:14px;text-align:center;cursor:pointer;line-height:1.2}
+.qq-svc input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+:root[data-theme=dark] .qq-svc input:checked+span{background:#2b4c8c;border-color:#2b4c8c}
+.qq-svc input:focus-visible+span,.step button:focus-visible{outline:3px solid #6fa3ff;outline-offset:2px}
+.steps2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.step{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.step .k{font-size:13px;color:var(--mute)}
+.step .row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.step b{font:700 20px Sora,sans-serif;white-space:nowrap}
+.step button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 20px Inter,sans-serif;cursor:pointer;line-height:1}
+.step button:disabled{opacity:.4;cursor:default}
+.qq-out{display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.qq-out .k{font-size:13px;color:var(--mute)}
+.qq-out .v{font:800 30px Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.qq-out .v small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.qq .btn{width:100%}
+.qq .fine{font-size:12.5px;color:var(--mute);text-align:center;margin-top:10px}
+.qq.biz .steps2{display:none}
+@media(prefers-reduced-motion:no-preference){.tw use{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.tw use:nth-child(2n){animation-delay:1.2s}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+/* trust row */
+.trust{padding-block:28px;border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.trust div.t{display:flex;gap:14px;align-items:flex-start}
+.trust .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center}
+.trust b{display:block;font-weight:600}
+.trust span{color:var(--mute);font-size:14px}
+/* section heads */
+.head{margin-bottom:36px;max-width:720px}
+.head.c{margin-inline:auto;text-align:center}
+.head p{color:var(--mute);margin-top:12px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--green);display:grid;place-items:center;margin-bottom:18px}
+.card p{color:var(--mute);margin-top:8px;flex:1}
+.price{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.price b{font:700 20px Sora,sans-serif;white-space:nowrap}
+.price a{font-size:15px;color:var(--green);text-decoration:none}
+:root[data-theme=dark] .price a{color:#8fb8ff}
+.sample{font-size:13px;color:var(--mute);margin-top:18px;text-align:center}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:22px;padding:30px 26px;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.plan.pop{background:var(--green);color:#fff;border-color:var(--green)}
+.plan .tag{position:absolute;top:-14px;left:26px;background:#fff;color:#0a2158;border:1.5px solid #0a2158;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:22px}
+.plan .sub{color:var(--mute);margin-top:4px}
+.plan.pop .sub,.plan.pop .for{color:#c7d9ff}
+.plan .amt{font:800 44px Sora,sans-serif;margin-top:18px;letter-spacing:-.02em}
+.plan .amt small{font:500 16px Inter,sans-serif;color:var(--mute)}
+.plan.pop .amt small{color:#c7d9ff}
+.plan .for{font-size:14px;color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:3px}
+.plan .btn{width:100%}
+/* commercial */
+.com{background:var(--bg)}
+.com .wrap.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.com .lead2{color:var(--mute);margin:14px 0 22px}
+.inc{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.inc li{display:flex;gap:10px;align-items:flex-start}
+.inc li svg{flex:none;margin-top:3px}
+.biz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.biz div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.biz div:last-child:nth-child(odd){grid-column:1/-1}
+.biz b{display:block;font:700 17px Sora,sans-serif;margin:10px 0 4px}
+.biz span{color:var(--mute);font-size:14px}
+.biz .ic{width:40px;height:40px;border-radius:12px;background:var(--green);display:grid;place-items:center}
+.sched{margin-top:20px;background:var(--green);color:#fff;border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px 24px}
+.sched b{color:var(--lemon)}
+.mode{border:0;padding:0;margin:0;min-width:0}
+.mode[hidden]{display:none}
+.kind{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px;margin-bottom:24px}
+.kind .chip{flex:1}
+.kind .chip span{width:100%;border:0;background:none;min-height:50px;font-size:16px}
+.kind .chip input:checked+span{background:var(--green);color:#fff}
+.lab2{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.fsec{border-top:1px solid var(--line);padding-top:22px;margin-top:8px}
+.fsec h3{font-size:20px}
+.fsec p{color:var(--mute);font-size:14px;margin-top:4px}
+.acc .chips{gap:8px}
+.acc .chip span{min-height:44px;font-size:15px;font-weight:500}
+.cond[hidden]{display:none}
+.cond{margin-top:-4px}
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;position:relative;margin:0}
+.day input,.slot input{position:absolute;opacity:0;width:1px;height:1px}
+.day span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:68px;height:80px;border-radius:16px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;transition:border-color .15s,background .15s,transform .15s;line-height:1.15}
+.day small{font-size:12px;color:var(--mute);font-weight:500}
+.day b{font:700 22px Sora,sans-serif;margin:2px 0}
+.day span:hover,.slot span:hover{border-color:var(--green)}
+.day input:checked+span{background:var(--green);border-color:var(--green);color:#fff;transform:translateY(-2px)}
+.day input:checked+span small{color:#c7d9ff}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slot{position:relative;margin:0}
+.slot span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:100%;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;transition:border-color .15s,background .15s;color:var(--mute)}
+.slot svg{margin-bottom:6px}
+.slot b{color:var(--ink);font-weight:600;font-size:15px}
+.slot small{font-size:13px}
+.slot input:checked+span{background:var(--panel);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);color:var(--green)}
+:root[data-theme=dark] .slot input:checked+span{color:#8fb8ff}
+.day input:focus-visible+span,.slot input:focus-visible+span{outline:3px solid #6fa3ff;outline-offset:2px}
+/* quote */
+.quote{background:var(--deep);color:#fff}
+.quote .head p{color:#c7d9ff}
+.quote .kick{color:#c7d9ff}
+.qbox{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,36px);max-width:960px;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.q{margin-bottom:22px}
+.q>.lab{display:block;font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;margin:0}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;min-height:48px;min-width:72px;padding:4px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);font-weight:600;cursor:pointer;text-align:center;line-height:1.25}
+.chip span small{font-weight:500;font-size:12px;color:var(--mute)}
+.chip input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.chip input:checked+span small{color:#c7d9ff}
+.est{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:6px 0 28px}
+.est .v{font:800 clamp(30px,4vw,40px) Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.est .k{color:var(--mute);font-size:14px}
+.est .d{color:var(--mute);font-size:14px;max-width:28em}
+.qbox .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.qbox .g .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label i{color:var(--err);font-style:normal}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.bad{border-color:var(--err)}
+.msg{color:var(--err);font-size:13px;margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--green)}
+.send{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px;text-align:center}
+.send .btn{min-width:260px;font-size:17px;min-height:54px}
+.send small{color:var(--mute);font-size:13px}
+.done h3{font-size:26px;margin-bottom:10px}
+.done dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:18px 0;font-size:15px}
+.done dt{color:var(--mute)}
+.done dd{margin:0;overflow-wrap:anywhere}
+.warn{background:light-dark(#fff6d6,#3a300c);border:1px solid light-dark(#f0d57a,#6b5a1d);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
+hr.sep{border:0;border-top:1px solid var(--line);margin:4px 0 24px}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps li{border-top:3px solid var(--green);padding-top:18px}
+.steps .n{font:800 44px Sora,sans-serif;color:var(--green);line-height:1}
+:root[data-theme=dark] .steps .n{color:var(--lemon)}
+.steps h3{margin:10px 0 6px}
+.steps p{color:var(--mute)}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px)}
+.faq .wrap>div:first-child p{color:var(--mute);margin-top:12px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 24px Sora,sans-serif;color:var(--green)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding:0 0 18px;max-width:60ch}
+/* closing + footer */
+.close{background:light-dark(#e6efff,#13203d);color:var(--ink);text-align:center}
+.close p{margin:12px 0 24px;font-size:18px}
+.close .cta{justify-content:center}
+.close .btn.g{background:var(--green)}
+.close .btn.line{border-color:var(--green);color:var(--ink)}
+footer{background:#081733;color:#c7d9ff;font-size:15px}
+footer .wrap.cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+footer h3{color:#fff;font-size:15px;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer p{margin-top:12px;max-width:28em}
+.legal{border-top:1px solid #1c3566;margin-top:32px;padding-top:18px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:980px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap.cols{grid-template-columns:1fr 1fr}footer .wrap.cols>div:first-child{grid-column:1/-1}}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}.plan.pop{order:-1}}
+@media(max-width:900px){.com .wrap.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--green);flex-direction:column;align-items:stretch;gap:2px;padding:10px max(5vw,16px) 18px;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 16px 30px rgba(5,15,45,.35)}
+nav.open{display:flex}
+nav a{padding:12px 14px;font-size:16px}
+nav .tel{margin-left:0}
+nav .btn{margin:8px 0 0}
+.hd-r{display:flex}
+.hero .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .qq{max-width:520px}
+.wmark{width:140vw;right:-50%;top:30%}
+}
+@media(max-width:600px){
+.svc,.steps,.qbox .g,.trust .wrap{grid-template-columns:minmax(0,1fr)}
+.hero p.lead{font-size:17px}
+.cta .btn{flex:1 1 100%}
+.send .btn{width:100%;min-width:0}
+.chip{flex:1 1 calc(33% - 10px)}
+.chip span{width:100%;min-width:0;padding:4px 8px}
+.q.wide .chip{flex:1 1 calc(50% - 10px)}
+.kind .chip{flex:1 1 0}
+.acc .chip{flex:1 1 calc(50% - 8px)}
+.slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset=".55" stop-color="#b9bdc6"/><stop offset="1" stop-color="#7d828d"/></linearGradient>
+ <symbol id="wpmark" viewBox="150 130 1060 720">
+  <path d="M174 800V149H1186V800" fill="none" stroke="currentColor" stroke-width="18"/>
+  <path d="M683 195L745 280L683 365L621 280Z" fill="currentColor"/>
+  <path d="M212 432H355L605 795H457Z" fill="currentColor"/>
+  <path d="M1000 432H1147L887 795H740Z" fill="currentColor"/>
+  <path d="M260 240H403L677 628L957 240H1100L675 835Z" fill="url(#silver)" stroke="#6f7480" stroke-width="3"/>
+ </symbol>
+</defs></svg>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Wipe Pro home"><svg class="mark" viewBox="0 0 1060 720" aria-hidden="true"><use href="#wpmark"/></svg><span class="wm">WIPE PRO</span></a>
+  <div class="hd-r">
+   <a class="icon-btn" href="tel:+15618227912" aria-label="Call Wipe Pro"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h3l1.5 4-2 1.5a10 10 0 005 5l1.5-2 4 1.5v3a2 2 0 01-2 2A15 15 0 013 4a2 2 0 012-2z" fill="currentColor"/></svg></a>
+   <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav id="nav">
+   <a href="#services">Services</a>
+   <a href="#commercial">Commercial</a>
+   <a href="#how">How it works</a>
+   <a href="#faq">FAQ</a>
+   <a class="tel" href="tel:+15618227912"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h3l1.5 4-2 1.5a10 10 0 005 5l1.5-2 4 1.5v3a2 2 0 01-2 2A15 15 0 013 4a2 2 0 012-2z" fill="currentColor"/></svg>(561) 822-7912</a>
+   <a class="btn y" href="#quote">Get a free quote</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+ <svg class="wmark" viewBox="0 0 1060 720" aria-hidden="true"><use href="#wpmark"/></svg>
+ <div class="wrap">
+  <div class="txt">
+   <h1>Home cleaning made <em>simple</em>.</h1>
+   <p class="lead">Professional cleaning for homes and businesses. Tell us about your space and Wipe Pro will send you a personalized quote.</p>
+   <div class="cta">
+    <a class="btn y" href="#quote">Get my free quote</a>
+    <a class="btn o" href="tel:+15618227912">Call now</a>
+   </div>
+   <ul class="ticks">
+    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ffffff"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0b1b3a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Free quotes</li>
+    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ffffff"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0b1b3a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Homes and businesses</li>
+    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ffffff"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0b1b3a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Flexible scheduling</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band trust" aria-label="Why choose Wipe Pro">
+ <div class="wrap">
+  <div class="t"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="#0a2158"/></svg></span><div><b>Homes and businesses</b><span>Residential and commercial cleaning</span></div></div>
+  <div class="t"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0a2158"/><path d="M3 10h18" stroke="#fff" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="#0a2158" stroke-width="2.4" stroke-linecap="round"/></svg></span><div><b>Flexible scheduling</b><span>Weekly, every 2 weeks, monthly or once</span></div></div>
+  <div class="t"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="#0a2158"/><path d="M9 12h7M9 16h5" stroke="#fff" stroke-width="2"/></svg></span><div><b>Easy to book</b><span>Request a quote online in minutes</span></div></div>
+  <div class="t"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#0a2158" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><div><b>Free quotes</b><span>No obligation, no pressure</span></div></div>
+ </div>
+</section>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <div class="head c">
+   <p class="kick">Our services</p>
+   <h2>Everything your home or business needs</h2>
+   <p>From regular upkeep to a deep clean, for homes and businesses.</p>
+  </div>
+  <div class="svc" id="svcGrid"></div>
+ </div>
+</section>
+
+<section class="band com" id="commercial">
+ <div class="wrap split">
+  <div>
+   <p class="kick">Commercial cleaning</p>
+   <h2>Cleaning for your workplace</h2>
+   <p class="lead2">Wipe Pro cleans offices and businesses on a schedule that fits around you: early mornings, evenings or weekends, daily or weekly. Every commercial quote starts with a free walkthrough so we can price what your space needs.</p>
+   <ul class="inc"><li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0a2158"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Desks, counters and surfaces wiped and disinfected</li><li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0a2158"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Restrooms cleaned and sanitized</li><li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0a2158"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Break rooms and kitchens cleaned</li><li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0a2158"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Floors vacuumed and mopped</li><li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0a2158"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Trash and recycling emptied</li></ul>
+   <div class="cta"><a class="btn g" href="#quote" data-kind="Business">Get a commercial quote</a><a class="btn line" href="tel:+15618227912">Call (561) 822-7912</a></div>
+  </div>
+  <div>
+   <div class="biz"><div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11v17zM15 9h5v12h-5z" fill="#ffffff"/></svg></span><b>Offices</b><span>Workspaces, meeting rooms and reception</span></div><div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5v2H3zM5 13h14v8H5z" fill="#ffffff"/></svg></span><b>Retail stores</b><span>Sales floors and fitting rooms</span></div><div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#ffffff"/></svg></span><b>Medical and dental offices</b><span>Waiting rooms, exam rooms and restrooms</span></div><div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h3V7h3v10H5v-3H2zm20 0h-3V7h-3v10h3v-3h3zM8 11h8v2H8z" fill="#ffffff"/></svg></span><b>Gyms and studios</b><span>Equipment, locker rooms and floors</span></div><div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="#ffffff"/></svg></span><b>Rentals and common areas</b><span>Short-term rental turnovers, lobbies and hallways</span></div></div>
+   <div class="sched"><span><b>Daily</b> to monthly visits</span><span><b>After-hours</b> and weekend cleaning</span><span><b>Free</b> walkthrough and quote</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band quote" id="quote">
+ <div class="wrap">
+  <div class="head c">
+   <p class="kick">Free quote</p>
+   <h2>Get your free quote</h2>
+   <p>Tell us about your space and we'll reply with a personalized quote. For businesses, we start with a free walkthrough. No commitment.</p>
+  </div>
+  <div class="qbox" id="formBox">
+  <form id="qform" novalidate>
+   <div class="kind chips" role="radiogroup" aria-label="Quote for" data-name="kind" data-opts="Home|Business" data-def="Home"></div>
+   <fieldset class="mode" id="m-home">
+   <div class="q"><span class="lab" id="l-beds">How many bedrooms?</span><div class="chips" role="radiogroup" aria-labelledby="l-beds" data-name="bedrooms" data-opts="1 BR|2 BR|3 BR|4 BR|5 BR|6+ BR" data-def="2 BR"></div></div>
+   <div class="q"><span class="lab" id="l-baths">How many bathrooms?</span><div class="chips" role="radiogroup" aria-labelledby="l-baths" data-name="bathrooms" data-opts="1 BA|2 BA|3 BA|4+ BA" data-def="1 BA"></div></div>
+   <div class="q wide"><span class="lab" id="l-type">Type of cleaning?</span><div class="chips" role="radiogroup" aria-labelledby="l-type" data-name="service" data-opts="Routine|Deep clean|Move in / out" data-def="Routine"></div></div>
+   <div class="q wide"><span class="lab" id="l-freq">How often?</span><div class="chips" role="radiogroup" aria-labelledby="l-freq" data-name="frequency" data-opts="Weekly|Every 2 weeks|Monthly|One time" data-def="Every 2 weeks"></div></div>
+
+   </fieldset>
+   <fieldset class="mode" id="m-biz" hidden disabled>
+    <div class="g" style="margin-bottom:22px">
+     <div class="full"><label for="company">Business name</label><input id="company" name="company" autocomplete="organization"></div>
+     <div><label for="btype">Type of business</label><select id="btype" name="businessType"><option>Office</option><option>Retail store</option><option>Medical or dental office</option><option>Gym or studio</option><option>Rental or common areas</option><option>Other</option></select></div>
+     <div><label for="bsize">Approximate size</label><select id="bsize" name="size"><option>Under 2,000 sq ft</option><option>2,000–5,000 sq ft</option><option>5,000–10,000 sq ft</option><option>10,000+ sq ft</option><option>Not sure</option></select></div>
+     <div><label for="brest">Restrooms</label><select id="brest" name="restrooms"><option>1</option><option>2</option><option>3–4</option><option>5+</option></select></div>
+     <div><label for="bwhen">Best time to clean</label><select id="bwhen" name="cleanTime"><option>After hours (evenings)</option><option>Early morning</option><option>During business hours</option><option>Weekends</option><option>Flexible</option></select></div>
+    </div>
+    <div class="q wide"><span class="lab" id="l-bfreq">How often?</span><div class="chips" role="radiogroup" aria-labelledby="l-bfreq" data-name="bizFrequency" data-opts="Daily|Several times a week|Weekly|Every 2 weeks|Monthly|One time" data-def="Weekly"></div></div>
+   </fieldset>
+
+   <hr class="sep">
+   <div class="g">
+    <div><label for="name">Your name <i>*</i></label><input id="name" name="name" autocomplete="name" required><div class="msg"></div></div>
+    <div><label for="phone">Phone number <i>*</i></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><div class="msg"></div></div>
+    <div><label for="email">Email address <i>*</i></label><input id="email" name="email" type="email" autocomplete="email" required><div class="msg"></div></div>
+    <div><label for="zip">ZIP code <i>*</i></label><input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" required><div class="msg"></div></div>
+    <div class="full"><label for="address">Street address</label><input id="address" name="address" autocomplete="street-address"></div>
+    <div class="full"><span class="lab2" id="dateL">Preferred date</span><div class="days" role="radiogroup" aria-labelledby="dateL" id="days"></div></div>
+    <div class="full"><span class="lab2" id="timeL">Time window</span><div class="slots" role="radiogroup" aria-labelledby="timeL">
+     <label class="slot"><input type="radio" name="time" value="Morning (8am–12pm)"><span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 18a5 5 0 0110 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 5v3M5 9l2 2M19 9l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Morning</b><small>8am – 12pm</small></span></label>
+     <label class="slot"><input type="radio" name="time" value="Afternoon (12pm–4pm)"><span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Afternoon</b><small>12pm – 4pm</small></span></label>
+     <label class="slot"><input type="radio" name="time" value="Late afternoon (4pm–6pm)"><span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16h16M7 16a5 5 0 0110 0M8 20h8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 4v4M10 6l2 2 2-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Late afternoon</b><small>4pm – 6pm</small></span></label>
+     <label class="slot"><input type="radio" name="time" value="Flexible" checked><span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Flexible</b><small>Any time works</small></span></label>
+    </div></div>
+    <div class="full fsec"><h3>Access &amp; booking information</h3><p>Help our team arrive prepared. Tap the answers that fit.</p></div>
+    <div class="full q acc"><span class="lab" id="l-acc">How will we get in?</span><div class="chips" role="radiogroup" aria-labelledby="l-acc" data-name="access" data-opts="Someone will be home|Lockbox|Door or gate code|Hidden key|Front desk or concierge|Other" data-def="Someone will be home"></div></div>
+    <div class="full cond" data-when="access:Lockbox|Door or gate code|Hidden key|Front desk or concierge|Other"><label for="accessNotes">Access details</label><input id="accessNotes" name="accessNotes" placeholder="Where to find the key, which door to use…"><div class="msg" style="color:var(--mute)">You can also share codes by phone before your visit.</div></div>
+    <div class="full q acc"><span class="lab" id="l-park">Where can we park?</span><div class="chips" role="radiogroup" aria-labelledby="l-park" data-name="parking" data-opts="Driveway|Street parking|Visitor or guest parking|Parking garage or paid lot|Other" data-def="Driveway"></div></div>
+    <div class="full cond" data-when="parking:Visitor or guest parking|Parking garage or paid lot|Other"><label for="parkingNotes">Parking details</label><input id="parkingNotes" name="parkingNotes" placeholder="Visitor spot number, gate instructions, permit…"></div>
+    <div class="full q acc" data-home><span class="lab" id="l-pets">Are there pets in the home?</span><div class="chips" role="radiogroup" aria-labelledby="l-pets" data-name="pets" data-opts="No pets|Dog|Cat|Dog and cat|Other pets" data-def="No pets"></div></div>
+    <div class="full q acc cond" data-home data-when="pets:Dog|Cat|Dog and cat|Other pets"><span class="lab" id="l-petw">During the cleaning, pets will be…</span><div class="chips" role="radiogroup" aria-labelledby="l-petw" data-name="petsDuring" data-opts="Free to roam|In a separate room|In a crate|Out of the home" data-def="Free to roam"></div></div>
+    <div class="full q acc"><span class="lab" id="l-alarm">Is there an alarm system?</span><div class="chips" role="radiogroup" aria-labelledby="l-alarm" data-name="alarm" data-opts="No alarm|Yes, I'll turn it off|Yes, I'll share the code" data-def="No alarm"></div></div>
+    <div class="full"><label for="notes">Areas to avoid or special instructions</label><textarea id="notes" name="notes" placeholder="Rooms to skip, fragile items, allergies, products to avoid, areas to focus on…"></textarea></div>
+    <div class="full"><label class="check"><input type="checkbox" id="agree" name="agree" required> I agree to be contacted by Wipe Pro about this request <i>*</i></label><div class="msg"></div></div>
+   </div>
+   <div class="send">
+    <button class="btn g" type="submit" id="submitBtn">Get my free quote</button>
+    <small>No spam. No commitment. We'll reply with a personalized quote.</small>
+   </div>
+  </form>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <div class="head c">
+   <p class="kick">How it works</p>
+   <h2>Booking takes about two minutes</h2>
+  </div>
+  <ol class="steps">
+   <li><div class="n">1</div><h3>Request your quote</h3><p>Tell us about your home or business and how often you'd like us. It takes about two minutes.</p></li>
+   <li><div class="n">2</div><h3>We confirm your booking</h3><p>We'll reach out with your personalized quote and a time that suits you.</p></li>
+   <li><div class="n">3</div><h3>Come home to clean</h3><p>Your Wipe Pro team arrives on time and cleans to your checklist.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt faq" id="faq">
+ <div class="wrap">
+  <div><p class="kick">Frequently asked</p><h2>Common questions</h2><p>Can't find your answer? Call us at <a href="tel:+15618227912">(561) 822-7912</a>.</p></div>
+  <div>
+   <details open><summary>Do I need to be home during the cleaning?</summary><p>No. Many customers leave a key or a door code. Just let us know how to get in when you request your quote.</p></details>
+   <details><summary>Do I need to provide cleaning supplies?</summary><p>It's your choice. We can use our own products, or we can send you a personalized list with links so you can put together your own cleaning kit.</p></details>
+   <details><summary>How is the price worked out?</summary><p>It depends on the size of your space, the type of cleaning and how often you book. Send us a quote request and we'll reply with a personalized price.</p></details>
+   <details><summary>Do you clean offices and businesses?</summary><p>Yes. We clean offices, retail stores, clinics, gyms and other workplaces. Choose "Business" on the quote form and we'll set up a free walkthrough.</p></details>
+   <details><summary>Can you clean after hours or on weekends?</summary><p>Yes. For businesses we can clean early mornings, evenings or weekends so we never get in the way of your team or customers.</p></details>
+   <details><summary>Can I customize what gets cleaned?</summary><p>Yes. Tell us which rooms or tasks matter most and we'll adjust the checklist for your home.</p></details>
+   <details><summary>What if I need to reschedule or cancel?</summary><p>Let us know as early as you can and we'll find a new time that works for you.</p></details>
+   <details><summary>Is my information kept private?</summary><p>We only use the details you send to quote and schedule your cleaning. We never sell your information.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="band close">
+ <div class="wrap">
+  <h2>Ready for a cleaner home?</h2>
+  <p>Request your free quote today.</p>
+  <div class="cta">
+   <a class="btn g" href="#quote">Get my free quote</a>
+   <a class="btn line" href="tel:+15618227912">Or call (561) 822-7912</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap cols">
+  <div>
+   <a class="logo" href="#top" aria-label="Wipe Pro home"><svg class="mark" viewBox="0 0 1060 720" aria-hidden="true"><use href="#wpmark"/></svg><span class="wm">WIPE PRO</span></a>
+   <p>Professional cleaning for homes and businesses, with care and attention.</p>
+  </div>
+  <div><h3>Services</h3><ul><li><a href="#services">Routine cleaning</a></li><li><a href="#services">Deep cleaning</a></li><li><a href="#services">Move in / out</a></li><li><a href="#commercial">Commercial cleaning</a></li></ul></div>
+  <div><h3>Company</h3><ul><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="#quote">Get a quote</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="tel:+15618227912">(561) 822-7912</a></li><li><a href="mailto:wipeprocleaning@gmail.com">wipeprocleaning@gmail.com</a></li></ul></div>
+ </div>
+ <div class="wrap legal"><span>© <span id="yr"></span> Wipe Pro. All rights reserved.</span></div>
+</footer>
+
+<script>
+{
+/* ===== Settings you can change ===== */
+/* Where quote requests are sent: create a free form at formspree.io, paste its address here. */
+const FORM_ENDPOINT = "";
+
+const SERVICES = [
+ ["Routine cleaning","Weekly, every 2 weeks or monthly upkeep: kitchens, bathrooms, bedrooms and living areas.","Routine","M4 13L14 4l10 9v11H4z"],
+ ["Deep cleaning","A more thorough clean for homes that need extra attention: baseboards, fixtures, inside appliances.","Deep clean","M14 3l3 7.5 8 .7-6 5.2 1.8 7.8L14 20l-6.8 4.2L9 16.4 3 11.2l8-.7z"],
+ ["Move in / move out","Kitchen, bathrooms, floors, inside cabinets and appliances, ready for moving day.","Move in / out","M4 9h20v15H4zM10 9V6a2 2 0 012-2h4a2 2 0 012 2v3"],
+ ["One-time cleaning","Before guests arrive, after a party, or just because. No commitment needed.",145,"M14 3a11 11 0 110 22 11 11 0 010-22zm-1 5v7l5 3"],
+ ["Commercial cleaning","Offices, retail stores, clinics and other workplaces, cleaned after hours or on your schedule.",null,"M5 25V5h12v20M17 11h6v14M9 9h4M9 14h4M9 19h4"],
+ ["Post-construction","Dust, debris and residue removal after renovation, so your new space is ready to live in.",null,"M4 22h20M7 22V12l7-6 7 6v10"]
+];
+/* =================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tick = c => '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="' + c + '"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0b1b3a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+
+$('#yr').textContent = new Date().getFullYear();
+$('#svcGrid').innerHTML = SERVICES.map(([t, d, p, ic]) => {
+  return '<article class="card"><div class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="' + ic + '" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg></div><h3>' + t + '</h3><p>' + d + '</p><div class="price">' + '<a href="' + (t.startsWith('Commercial') ? '#commercial">Learn more' : '#quote">Get quote') + ' →</a></div></article>';
+}).join('');
+
+const form = $('#qform'), box = $('#formBox'), nav = $('#nav'), mb = $('#menuBtn');
+mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+
+for (const g of form.querySelectorAll('.chips')) {
+  const nm = g.dataset.name;
+  g.innerHTML = g.dataset.opts.split('|').map((o, i) => {
+    const [v, sub] = o.split('~');
+    return '<label class="chip"><input type="radio" id="' + nm + '-' + i + '" name="' + nm + '" value="' + v + '"' + (v === g.dataset.def ? ' checked' : '') + '><span>' + v + (sub ? '<small>' + sub + '</small>' : '') + '</span></label>';
+  }).join('');
+}
+
+const ymd = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+{
+  const out = [], dt = new Date(); dt.setHours(12, 0, 0, 0);
+  while (out.length < 14) { dt.setDate(dt.getDate() + 1); out.push(new Date(dt)); }
+  $('#days').innerHTML = out.map((x, i) => '<label class="day"><input type="radio" name="date" id="day-' + i + '" value="' + ymd(x) + '"><span><small>' + x.toLocaleDateString('en-US', { weekday:'short' }) + '</small><b>' + x.getDate() + '</b><small>' + x.toLocaleDateString('en-US', { month:'short' }) + '</small></span></label>').join('');
+}
+const hdr = document.querySelector('header');
+const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+const KEY = 'wipepro-quote-draft-v2';
+const store = { get(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } }, set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }, clear(){ try { localStorage.removeItem(KEY); } catch(e){} } };
+const collect = () => {
+  const o = {};
+  for (const el of form.elements) {
+    if (!el.name || el.disabled) continue;
+    if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; }
+    else if (el.type === 'checkbox') o[el.name] = el.checked ? 'Yes' : 'No';
+    else o[el.name] = el.value.trim();
+  }
+  return o;
+};
+const draft = store.get();
+for (const f of form.querySelectorAll('.mode')) f.disabled = false;
+for (const el of form.elements) {
+  if (!el.name || !(el.name in draft)) continue;
+  if (el.type === 'radio') el.checked = el.value === draft[el.name];
+  else if (el.type === 'checkbox') el.checked = draft[el.name] === 'Yes';
+  else el.value = draft[el.name];
+}
+
+const isBiz = () => form.querySelector('input[name=kind]:checked')?.value === 'Business';
+const setMode = () => {
+  const b = isBiz();
+  for (const [id, on] of [['m-home', !b], ['m-biz', b]]) { const f = $('#' + id); f.hidden = !on; f.disabled = !on; }
+  $('#dateL').textContent = b ? 'Preferred walkthrough date' : 'Preferred date';
+};
+const conds = () => {
+  const b = isBiz();
+  for (const el of form.querySelectorAll('[data-home]')) { el.hidden = b; for (const i of el.querySelectorAll('input')) i.disabled = b; }
+  for (const el of form.querySelectorAll('.cond')) {
+    const [nm, vals] = el.dataset.when.split(':');
+    const cur = form.querySelector('input[name="' + nm + '"]:checked:not(:disabled)');
+    const on = !!cur && vals.split('|').includes(cur.value) && !(b && el.hasAttribute('data-home'));
+    el.hidden = !on; for (const i of el.querySelectorAll('input')) i.disabled = !on;
+  }
+};
+const update = () => { setMode(); conds(); };
+form.addEventListener('input', () => { store.set(collect()); update(); });
+form.addEventListener('change', update);
+update();
+for (const a of document.querySelectorAll('[data-kind]')) a.addEventListener('click', () => { const r = form.querySelector('input[name=kind][value=' + a.dataset.kind + ']'); if (r) { r.checked = true; update(); store.set(collect()); } });
+
+
+const rules = {
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Enter a valid email address.',
+  phone: v => v.replace(/\D/g, '').length >= 7 || 'Enter a valid phone number.',
+  zip: v => /^[A-Za-z0-9 -]{3,10}$/.test(v) || 'Enter a valid ZIP code.'
+};
+const check = el => {
+  const msg = el.closest('div').querySelector('.msg');
+  let err = '';
+  if (el.type === 'checkbox') { if (!el.checked) err = 'Please tick this box so we can contact you.'; }
+  else if (!el.value.trim()) err = 'This field is required.';
+  else if (rules[el.name]) { const r = rules[el.name](el.value.trim()); if (r !== true) err = r; }
+  el.classList.toggle('bad', !!err);
+  el.setAttribute('aria-invalid', !!err);
+  if (msg) msg.textContent = err;
+  return !err;
+};
+form.querySelectorAll('[required]').forEach(el => el.addEventListener('blur', () => check(el)));
+
+const pretty = v => { if (!v) return 'Any day'; const [y, m, dd] = v.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' }); };
+const showDone = (d, sent) => {
+  const biz = d.kind === 'Business';
+  const rows = [['Quote for', d.kind], ['Name', d.name]].concat(biz ? [['Business', d.company || 'Not given']] : [], [['Phone', d.phone], ['Email', d.email], ['Address', [d.address, d.zip].filter(Boolean).join(', ')]],
+    biz ? [['Business type', d.businessType], ['Size', d.size + ', ' + d.restrooms + ' restroom(s)'], ['How often', d.bizFrequency], ['Best time', d.cleanTime], ['Walkthrough', pretty(d.date) + ', ' + d.time]]
+        : [['Cleaning', d.service + ', ' + d.frequency], ['Home', d.bedrooms + ', ' + d.bathrooms], ['Preferred', pretty(d.date) + ', ' + d.time]],
+    [['Access', d.access + (d.accessNotes ? ' (' + d.accessNotes + ')' : '')], ['Parking', d.parking + (d.parkingNotes ? ' (' + d.parkingNotes + ')' : '')]],
+    biz ? [] : [['Pets', d.pets + (d.petsDuring ? ', ' + d.petsDuring.toLowerCase() : '')]],
+    [['Alarm', d.alarm], ['Instructions', d.notes || 'None']]);
+  box.innerHTML = '<div class="done" tabindex="-1">' +
+    (sent ? '<h3>Thanks, ' + esc(d.name.split(' ')[0]) + '! Your request is in.</h3><p>We\'ll contact you shortly to confirm your price and time.</p>'
+          : '<h3>Here\'s your request</h3><div class="warn">This form isn\'t connected to an inbox yet, so nothing was sent. Site owner: add your form address in the page script (FORM_ENDPOINT) to start receiving requests.</div>') +
+    '<dl>' + rows.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' +
+    '<button class="btn g" type="button" id="again">Start a new request</button></div>';
+  const card = box.querySelector('.done'); card.focus(); card.scrollIntoView({ block:'start' });
+  $('#again').addEventListener('click', () => location.reload());
+};
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fields = [...form.querySelectorAll('[required]')];
+  if (!fields.map(check).every(Boolean)) { fields.find(f => f.classList.contains('bad'))?.focus(); return; }
+  const d = collect();
+  if (!FORM_ENDPOINT) { showDone(d, false); return; }
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body: JSON.stringify({ _subject:'New ' + (d.kind === 'Business' ? 'commercial' : 'home') + ' quote request: ' + d.name, ...d }) });
+    if (!r.ok) throw new Error(r.status);
+    store.clear(); showDone(d, true);
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Get my free quote';
+    let w = form.querySelector('.warn'); if (!w) { w = document.createElement('div'); w.className = 'warn'; form.appendChild(w); }
+    w.textContent = 'Sorry, your request could not be sent. Please try again, or call us at (561) 822-7912.';
+  }
+});
+}
+</script>
+</body>
+</html>
